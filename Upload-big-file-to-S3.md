@@ -1,0 +1,1 @@
+https://dev.classmethod.jp/articles/generate-pre-signed-url-for-s3-with-boto3/
