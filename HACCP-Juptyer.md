@@ -16,3 +16,25 @@ with table.batch_writer() as batch:
             
         batch.put_item(Item=item)
 ```
+
+## sensor cnt for running
+```py
+TABLE_SENSOR_SETTING ="haccp_sensorSettings"
+sensors= read_prod_table(TABLE_SENSOR_SETTING)
+print('sensors:',len(sensors))
+
+TABLE_SENSOR_LASTDATA ="haccp_deviceLastData"
+datas= read_prod_table(TABLE_SENSOR_LASTDATA)
+print('datas:',len(datas))
+
+sensors_dic = {f'{i["deviceId"]}_{i["slotNo"]}':"" for i in sensors}
+data_dic = {f'{i["deviceId"]}_{i["slotNo"]}':"" for i in datas}
+
+has_data ={}
+
+for s in sensors_dic:
+    if s in data_dic:
+        has_data[s]=1
+
+print('has data in settings:', len(has_data))
+```
