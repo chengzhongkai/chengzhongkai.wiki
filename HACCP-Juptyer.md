@@ -38,3 +38,11 @@ for s in sensors_dic:
 
 print('has data in settings:', len(has_data))
 ```
+
+## ref opt
+```py
+companies = read_prod_table('companies', opt={
+            "ProjectionExpression": "id,#name",
+            "ExpressionAttributeNames": {"#name": "name"},
+        })
+```
