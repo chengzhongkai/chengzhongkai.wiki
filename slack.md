@@ -4,7 +4,7 @@
 import requests
 import json
 
-token = "Bearer xoxb-1249033412453-3193781674710-5iCuquDHhftbJ6O30G8nfjUe"
+token = "Bearer xoxb-1249033412453-3193781674710-51iCuquDHhftbJ6O30G8nfjUe"
 headers = {
     "Authorization": token,
 }
@@ -45,7 +45,7 @@ for u in users:
 import requests
 import json
 
-token = "Bearer xoxb-1249033412453-3193781674710-5iCuquDHhftbJ6O30G8nfjUe"
+token = "Bearer xoxb-1249033412453-3193781674710-51iCuquDHhftbJ6O30G8nfjUe"
 headers = {
     "Authorization": token,
 }
@@ -94,7 +94,7 @@ for channel in channels:
 import requests
 import json
 
-token = "Bearer xoxb-1249033412453-3193781674710-5iCuquDHhftbJ6O30G8nfjUe"
+token = "Bearer xoxb-1249033412453-3193781674710-51iCuquDHhftbJ6O30G8nfjUe"
 headers = {
     "Authorization": token,
 }
