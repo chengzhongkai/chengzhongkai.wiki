@@ -46,3 +46,21 @@ companies = read_prod_table('companies', opt={
             "ExpressionAttributeNames": {"#name": "name"},
         })
 ```
+
+
+# del old data
+```py
+TABLE_NAME='assist-tools-HACCPAbnormalNoticeTable-KNXJEOY9XQGX'
+items = read_table(TABLE_NAME)
+print(len(items),'items')
+
+dynamodb = boto3.resource("dynamodb")
+table = dynamodb.Table(TABLE_NAME)
+with table.batch_writer() as batch:
+    for item in items:
+        s_name = str(item.get("sensor_name") or "")
+        if '交換' in s_name or '未使用' in s_name or '無効' in s_name or '故障' in s_name or '停止' in s_name:
+            print(item)
+            res = batch.delete_item(Key={'bm_sensorno':item['bm_sensorno'],'notice_date':item['notice_date']})
+            print(res)
+```
