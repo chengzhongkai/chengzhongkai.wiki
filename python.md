@@ -16,3 +16,18 @@ with open('dict.txt', 'w', encoding='shift_jis') as f: # or utf-8 utf-8-sig
     f.write(''.join(str_dic))
 
 ```
+
+# XML
+```py
+import xml.etree.ElementTree as ET
+
+my_namespaces = dict([
+    node for (_, node) in ET.iterparse('C:\\Users\\j12610\\Downloads\\slides\\slide20.xml', events=['start-ns'])
+])
+print(my_namespaces)
+tree = ET.parse('C:\\Users\\j12610\\Downloads\\slides\\slide20.xml')
+root = tree.getroot()
+
+# for neighbor in root.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}t"):
+#     print(neighbor.text)
+```
